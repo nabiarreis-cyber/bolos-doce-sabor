@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bolos Caseiros Doce Sabor - Cardápio do Dia</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
+    
+    body { 
+      background-color: #f5ecd8; /* Tom creme/baunilha do fundo do cartão */
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(217, 179, 108, 0.08) 0px,
+        rgba(217, 179, 108, 0.08) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+      color: #4a251b; /* Marrom escuro chocolate */
+      padding: 20px; 
+      max-width: 600px; 
+      margin: 0 auto; 
+    }
+
+    header { 
+      text-align: center; 
+      margin-bottom: 25px; 
+      background-color: #4a251b; /* Marrom escuro da base do cartão */
+      color: #f5ecd8;
+      padding: 20px 15px;
+      border-radius: 14px;
+      border: 2px solid #d9b36c; /* Detalhe dourado/trigo */
+      box-shadow: 0 4px 10px rgba(74, 37, 27, 0.18);
+    }
+
+    h1 { 
+      background-color: #8b261d; /* Faixa vinho/terracota do logo "Doce Sabor" */
+      color: #ffffff; 
+      font-size: 1.45rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 10px;
+      border: 1px solid #d9b36c;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    p.subtitle { 
+      color: #f5ecd8; 
+      font-size: 0.95rem; 
+    }
+
+    p.endereco { 
+      color: #4a251b; 
+      background-color: #f5ecd8;
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem; 
+      margin-top: 10px; 
+      font-weight: 600; 
+      border: 1px solid #d9b36c;
+    }
+
+    .card-bolo { 
+      background: #fffdf9; 
+      border-radius: 12px; 
+      padding: 12px 15px; 
+      margin-bottom: 15px; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      gap: 12px;
+      border: 1px solid #e2cfa9;
+      border-left: 5px solid #8b261d; /* Detalhe vinho na lateral */
+      box-shadow: 0 4px 6px rgba(74, 37, 27, 0.08); 
+    }
+
+    .foto-bolo {
+      width: 78px;
+      height: 78px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid #d9b36c;
+      background-color: #f5ecd8;
+    }
+
+    .info-bolo { 
+      flex: 1;
+      padding-right: 6px; 
+    }
+    .info-bolo h3 { color: #4a251b; font-size: 1.05rem; }
+    .info-bolo p { color: #6e473b; font-size: 0.82rem; margin: 4px 0; }
+    .preco { font-weight: bold; color: #8b261d; font-size: 1.02rem; }
+
+    .qtd-controls { display: flex; align-items: center; gap: 8px; font-weight: bold; color: #4a251b; }
+    .btn-qtd { 
+      background: #f5ecd8; 
+      border: 1px solid #8b261d; 
+      width: 30px; 
+      height: 30px; 
+      border-radius: 50%; 
+      font-weight: bold; 
+      cursor: pointer; 
+      color: #8b261d;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-qtd:hover {
+      background: #8b261d;
+      color: #ffffff;
+    }
+
+    .carrinho-bar { 
+      position: sticky; 
+      bottom: 15px; 
+      background: #4a251b; /* Marrom escuro chocolate */
+      color: #f5ecd8; 
+      padding: 15px; 
+      border-radius: 12px; 
+      border: 2px solid #d9b36c;
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      box-shadow: 0 6px 14px rgba(74, 37, 27, 0.3); 
+    }
+
+    .carrinho-bar strong { color: #ffffff; font-size: 1.1rem; }
+    .carrinho-bar small { color: #e2cfa9; }
+
+    .btn-comprar { 
+      background: #25d366; 
+      color: white; 
+      border: none; 
+      padding: 10px 18px; 
+      border-radius: 8px; 
+      font-weight: bold; 
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    .btn-comprar:disabled { 
+      background: #8c7a72; 
+      color: #d6ccc7;
+      cursor: not-allowed; 
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍰 Bolos Caseiros Doce Sabor</h1>
+    <p class="subtitle">Cardápio do Dia — Escolha seus bolos fresquinhos e faça seu pedido!</p>
+    <br>
+    <p class="endereco">📍 QNM 03 Conjunto O Lote 31</p>
+  </header>
+
+  <main id="lista-bolos"></main>
+
+  <div class="carrinho-bar">
+    <div>
+      <div>Total: <strong id="total-preco">R$ 0,00</strong></div>
+      <small id="total-itens">0 itens selecionados</small>
+    </div>
+    <button id="btn-finalizar" class="btn-comprar" onclick="enviarWhatsapp()" disabled>Comprar via WhatsApp</button>
+  </div>
+
+  <script>
+    const nomeLoja = "Bolos Caseiros Doce Sabor";
+    const enderecoLoja = "QNM 03 Conjunto O Lote 31";
+
+    // Imagens da pasta "imagens" dentro de "projeto-extensionista"
+    const bolosDoDia = [
+      { 
+        id: 1, 
+        nome: "Bolo de Cenoura c/ Gotas", 
+        desc: "Massa fofinha com gotas generosas", 
+        preco: 20.00,
+        img: "imagens/bolo-cenoura-gotas.jpg"
+      },
+      { 
+        id: 2, 
+        nome: "Bolo de Maçã c/ Canela", 
+        desc: "Massa macia e aromática com pedaços de maçã e toque de canela", 
+        preco: 20.00,
+        img: "imagens/bolo-maca-canela.jpg"
+      },
+      { 
+        id: 3, 
+        nome: "Bolo de Mandioca c/ Requeijão", 
+        desc: "Receita caseira cremosa com requeijão", 
+        preco: 20.00,
+        img: "imagens/bolo-mandioca-requeijao.jpg"
+      },
+      { 
+        id: 4, 
+        nome: "Bolo de Mandioca c/ Goiabada", 
+        desc: "Receita caseira tradicional com goiabada", 
+        preco: 20.00,
+        img: "imagens/bolo-mandioca-goiabada.jpg"
+      },
+      { 
+        id: 5, 
+        nome: "Bolo de Milho", 
+        desc: "Clássico caseiro fresquinho da casa", 
+        preco: 20.00,
+        img: "imagens/bolo-milho.jpg"
+      },
+      { 
+        id: 6, 
+        nome: "Bolo de Trigo", 
+        desc: "Receita artesanal, leve e doce na medida certa", 
+        preco: 18.00,
+        img: "imagens/bolo-trigo.jpg"
+      }
+    ];
+
+    const carrinho = {};
+
+    function renderizarBolos() {
+      const container = document.getElementById('lista-bolos');
+      container.innerHTML = bolosDoDia.map(bolo => `
+        <div class="card-bolo">
+          <img 
+            src="${bolo.img}" 
+            alt="${bolo.nome}" 
+            class="foto-bolo"
+            onerror="this.src='https://placehold.co/150x150/f5ecd8/8b261d?text=Bolo'"
+          >
+          <div class="info-bolo">
+            <h3>${bolo.nome}</h3>
+            <p>${bolo.desc}</p>
+            <span class="preco">R$ ${bolo.preco.toFixed(2).replace('.', ',')}</span>
+          </div>
+          <div class="qtd-controls">
+            <button class="btn-qtd" onclick="alterarQtd(${bolo.id}, -1)">-</button>
+            <span id="qtd-${bolo.id}">0</span>
+            <button class="btn-qtd" onclick="alterarQtd(${bolo.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function alterarQtd(id, delta) {
+      carrinho[id] = (carrinho[id] || 0) + delta;
+      if (carrinho[id] <= 0) delete carrinho[id];
+      
+      document.getElementById(`qtd-${id}`).innerText = carrinho[id] || 0;
+      atualizarResumo();
+    }
+
+    function atualizarResumo() {
+      let total = 0;
+      let quantidadeTotal = 0;
+
+      Object.keys(carrinho).forEach(id => {
+        const bolo = bolosDoDia.find(b => b.id == id);
+        const qtd = carrinho[id];
+        total += bolo.preco * qtd;
+        quantidadeTotal += qtd;
+      });
+
+      document.getElementById('total-preco').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+      document.getElementById('total-itens').innerText = `${quantidadeTotal} item(ns) selecionado(s)`;
+      document.getElementById('btn-finalizar').disabled = quantidadeTotal === 0;
+    }
+
+    function enviarWhatsapp() {
+      // Número no formato internacional: 55 (Brasil) + 61 (DDD) + número
+      const numeroLoja = "5561991562324"; 
+      
+      let mensagem = `Olá, *${nomeLoja}*! Gostaria de fazer o seguinte pedido dos bolos do dia:\n\n`;
+      let total = 0;
+
+      Object.keys(carrinho).forEach(id => {
+        const bolo = bolosDoDia.find(b => b.id == id);
+        const qtd = carrinho[id];
+        const subtotal = bolo.preco * qtd;
+        total += subtotal;
+        mensagem += `• ${qtd}x ${bolo.nome} - R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
+      });
+
+      mensagem += `\n*Total:* R$ ${total.toFixed(2).replace('.', ',')}`;
+      mensagem += `\n*Loja:* ${nomeLoja} (${enderecoLoja})`;
+
+      const link = `https://wa.me/${numeroLoja}?text=${encodeURIComponent(mensagem)}`;
+      window.open(link, '_blank');
+    }
+
+    renderizarBolos();
+  </script>
+</body>
+</html>
